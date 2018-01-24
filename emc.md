@@ -105,6 +105,12 @@ Authorization : JWT 토큰값(미구현)
     "message" : "FAIL"
 }
 ```
+#### 비인가 접근(JWT 토큰값 오류)
+ ```json
+{
+    "message" : "ACCESS DENIED"
+}
+```
 ---
 ## 유권자 인증번호 발급
 
@@ -151,6 +157,12 @@ Authorization : JWT 토큰값(미구현)
 {
     "data": "이미 투표를 진행했습니다.",
     "message": "FAIL"
+}
+```
+#### 비인가 접근(JWT 토큰값 오류)
+ ```json
+{
+    "message" : "ACCESS DENIED"
 }
 ```
 ---
