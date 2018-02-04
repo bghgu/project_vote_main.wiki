@@ -1,6 +1,6 @@
 # 선거 관리 위원회(`/emc`)
 ---
-## 선관위 로그인
+## 선관위 로그인 (미구현)
 
 메소드 | 경로 | 짧은 설명
 --- | --- | ---
@@ -40,7 +40,16 @@ Content-Type : application/json
 {
     "status": "FAIL",
     "data": null,
-    "msg": "no-token"
+    "msg": "로그인 실패"
+}
+```
+---
+#### 중복 로그인 시도
+ ```json
+{
+    "status": "FAIL",
+    "data": null,
+    "msg": "이미 접속중입니다."
 }
 ```
 ---
@@ -186,6 +195,42 @@ Authorization : JWT 토큰값
     "status": "FAIL",
     "data": null,
     "msg": "인증번호 저장 실패. 잠시후 다시 시도해 주세요."
+}
+```
+#### 비인가 접근(JWT 토큰값 오류)
+ ```json
+{
+    "status": "FAIL",
+    "data": null,
+    "msg": "unValued-token"
+}
+```
+---
+## 선관위 로그아웃
+
+메소드 | 경로 | 짧은 설명
+--- | --- | ---
+GET | /logout | 로그아웃
+
+### 요청 헤더
+~~~
+Content-Type : application/json
+Authorization : JWT 토큰값
+~~~
+
+### 요청 파라미터
+#### 설명 
+`/emc/logout`
+#### 예 
+`bghgu.tk/emc/logout`
+
+### 응답 바디
+#### 로그아웃
+ ```json
+{
+    "status": "SUCCESS",
+    "data": null,
+    "msg": "안전하게 로그아웃이 되었습니다."
 }
 ```
 #### 비인가 접근(JWT 토큰값 오류)
